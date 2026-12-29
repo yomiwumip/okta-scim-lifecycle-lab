@@ -1,0 +1,4 @@
+project_name      = "Enterprise IAM SCIM 2.0 Lab"
+environment       = "development"
+scim_base_url     = "https://richly-jukebox-empty.ngrok-free.dev/scim/v2"
+application_port  = 5000
