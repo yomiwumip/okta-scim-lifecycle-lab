@@ -33,6 +33,18 @@ This project demonstrates a standards-based integration that lets the identity p
 6. Validate the implementation with API tests and observable request/response evidence.
 7. Document the engineering workflow, limitations and production improvements.
 
+## Detailed documentation
+
+The root README is the project landing page. Detailed engineering notes are maintained separately:
+
+| Document | Contents |
+|---|---|
+| [Architecture and design](docs/01-architecture-and-design.md) | Architecture, request flow, trust boundaries and design decisions |
+| [Environment setup](docs/02-environment-setup.md) | Local development environment and dependencies |
+| [SCIM API implementation](docs/03-scim-api-implementation.md) | Flask service and SCIM API implementation |
+| [Git and GitHub workflow](docs/07-git-and-github-workflow.md) | Git commands, purpose, syntax and when to use them |
+| [Terraform implementation](terraform/README.md) | Terraform Local provider configuration and outputs |
+
 ## Architecture and request flow
 
 ```mermaid
@@ -102,9 +114,8 @@ Evidence is kept in one `evidence/` directory, grouped by project stage. Screens
 
 **Evidence folder:** `evidence/01-environment/`
 
-<!-- Add environment setup screenshots here, for example:
-![Python environment and dependencies](evidence/01-environment/PROJECT-01-STEP-01-ENVIRONMENT-SETUP.png)
--->
+<!-- Screenshot slot: add the reviewed image file at this path to display it here. -->
+![Environment setup evidence](evidence/01-environment/PROJECT-01-STEP-01-ENVIRONMENT-SETUP.png)
 
 ### Stage 2 — SCIM API implementation
 
@@ -116,7 +127,7 @@ The SCIM service is implemented in `application/scim_server.py`. The API base pa
 
 **Evidence folder:** `evidence/02-scim-api/`
 
-<!-- Add SCIM API route and response screenshots here. -->
+<!-- Add reviewed SCIM API screenshots here, in implementation order. -->
 
 ### Stage 3 — API authentication
 
@@ -126,7 +137,7 @@ The token is loaded from local environment configuration. The token itself must 
 
 **Evidence folder:** `evidence/03-authentication/`
 
-<!-- Add successful authentication and rejected-request evidence here. -->
+<!-- Add reviewed authentication screenshots here, ensuring no token is visible. -->
 
 ### Stage 4 — Terraform configuration
 
@@ -158,9 +169,8 @@ terraform output
 
 **Evidence folder:** `evidence/04-terraform/`
 
-<!-- Add the Terraform validate/plan/apply screenshot here:
-![Terraform validation and apply](evidence/04-terraform/PROJECT-01-STEP-08-TERRAFORM-VALIDATE-APPLY.png)
--->
+<!-- Screenshot slot: add the reviewed image file at this path to display it here. -->
+![Terraform validation and apply evidence](evidence/04-terraform/PROJECT-01-STEP-08-TERRAFORM-VALIDATE-APPLY.png)
 
 ### Stage 5 — Okta integration
 
@@ -170,7 +180,7 @@ The lab uses an Okta SCIM 2.0 application with bearer-token authentication. The 
 
 **Evidence folder:** `evidence/05-okta-integration/`
 
-<!-- Add Okta SCIM endpoint and successful credential verification screenshots here. -->
+<!-- Add reviewed Okta integration and successful credential verification screenshots here. -->
 
 ### Stage 6 — Identity lifecycle testing
 
@@ -205,7 +215,7 @@ The lab uses an Okta SCIM 2.0 application with bearer-token authentication. The 
 
 **Evidence folder:** `evidence/06-lifecycle-testing/`
 
-<!-- Embed the joiner, mover and leaver screenshots here, in lifecycle order. -->
+<!-- Add reviewed joiner, mover and leaver images here in that order, each directly beneath its workflow. -->
 
 ## API and protocol notes
 
