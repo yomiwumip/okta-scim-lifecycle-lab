@@ -498,9 +498,7 @@ Evidence:
 
 ![Okta SCIM authentication success](../evidence/05-okta-integration/P01-S10-Okta-SCIM-API-Authentication-Success.webp)
 
-![ngrok authentication configuration](../evidence/05-okta-integration/PROJECT-01-NGROK-AUTHENTICATION-CONFIGURED.png)
-
-> **Do not publish the final screenshot above while it contains a live ngrok authtoken.** Rotate/revoke that credential in the ngrok dashboard and replace the screenshot with a redacted copy before sharing the public portfolio.
+> **Credential hygiene:** the original ngrok authentication screenshot was removed from the public branch because it exposed an authentication credential. Rotate/revoke that ngrok token in your ngrok dashboard; removing the image from the current branch does not remove it from earlier Git history. Only add a redacted replacement after rotation.
 
 ## Step 12 — Enable provisioning capabilities
 
