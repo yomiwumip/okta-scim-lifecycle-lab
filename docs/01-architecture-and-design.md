@@ -1,52 +1,46 @@
 # Architecture and Design
 
 ## Purpose
+This document explains the components and trust boundaries in the Okta SCIM 2.0 lifecycle lab. The service is a functional development demonstration, not a production deployment.
 
-This document describes the design of the Okta SCIM 2.0 IAM lifecycle lab. The implementation is a functional demonstration of identity provisioning, not a production service.
+## Architecture
 
-## Logical architecture
+![Project 01 architecture](images/project-01-scim-architecture.png)
 
 ```mermaid
 flowchart LR
-    HR[Identity change / administrator] --> OKTA[Okta IdP]
-    OKTA -->|SCIM 2.0| TUNNEL[Development tunnel]
-    TUNNEL --> API[Flask SCIM API]
-    API --> AUTH[Bearer token validation]
-    AUTH --> HANDLER[SCIM resource handlers]
-    HANDLER --> STORE[(In-memory user store)]
-    TF[Terraform Local provider] --> CONFIG[deployment/scim-lab-config.json]
+    A[Administrator / identity change] --> B[Okta IdP]
+    B -->|SCIM 2.0 HTTPS| C[ngrok public tunnel]
+    C --> D[Flask API on 127.0.0.1:5000]
+    D --> E[Bearer token validation]
+    E --> F[Users and Groups handlers]
+    F --> G[(In-memory dictionaries)]
+    H[Terraform Local provider] --> I[deployment/scim-lab-config.json]
 ```
 
 ## Trust boundaries
-
 1. Okta is the upstream identity provider.
-2. The public tunnel exposes the local development service to Okta. It is not a production ingress control.
-3. The Flask API validates the bearer token before processing protected requests.
-4. The in-memory store is process-local and is not durable.
+2. ngrok exposes the local development service to the internet for the integration test.
+3. Flask validates a bearer token before processing protected SCIM requests.
+4. User and group data exist only in the current process.
+5. Terraform generates local metadata and is not part of the live SCIM request path.
 
 ## Lifecycle flows
 
 ### Joiner
-
-Okta sends a SCIM user creation request. The API authenticates the request, processes the user representation and returns a SCIM response.
+Okta sends a SCIM user-create request. The API validates the token, checks that `userName` is present, generates an ID and stores the user.
 
 ### Mover
-
-Okta sends an update request when mapped user attributes change. The API updates the resource attributes and returns the updated representation or a success response.
+Okta sends an update when mapped profile attributes change. The lab supports PUT replacement and selected PATCH operations on the user resource.
 
 ### Leaver
-
-Okta sends a partial update setting the SCIM `active` attribute to `false`. The lab demonstrates deactivation rather than requiring physical deletion of the resource.
+The user resource can be deactivated by setting `active=false`. The lifecycle exercise verified this state on the SCIM resource.
 
 ## Terraform design
-
-Terraform uses the HashiCorp Local provider and a local file resource to generate `deployment/scim-lab-config.json`. Variables define the lab name, environment, endpoint and application port. Outputs expose the generated path and configured endpoint.
-
-This is configuration generation only. Terraform does not provision a VM, container platform, cloud network, database or Okta application.
+Terraform uses the HashiCorp Local provider and a `local_file` resource to generate `deployment/scim-lab-config.json`. It does not provision cloud infrastructure or manage Okta application settings.
 
 ## Design limitations
-
-- User data is stored in memory and is lost when the Flask process restarts.
-- The tunnel URL may change and must match the URL configured in Okta.
-- The lab demonstrates selected SCIM operations; full protocol conformance requires broader testing.
-- Production use requires durable storage, hardened ingress, managed secrets, monitoring, resilience and operational controls.
+- Process restarts clear in-memory user and group records.
+- The ngrok temporary public URL can change.
+- The service implements selected SCIM operations rather than full SCIM conformance.
+- Production use requires persistent storage, managed secrets, hardened ingress, monitoring, audit and resilience controls.
