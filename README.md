@@ -169,9 +169,9 @@ The array makes the directory list explicit; the pipeline creates each directory
 <details>
 <summary>Evidence — development environment</summary>
 
-![Development environment setup](../evidence/01-environment/P01-S02-Development-Environment-Setup.webp)
+![Development environment setup](evidence/01-environment/P01-S02-Development-Environment-Setup.webp)
 
-![Python environment](../evidence/01-environment/PROJECT-01-STEP-01-PYTHON-ENVIRONMENT.png)
+![Python environment](evidence/01-environment/PROJECT-01-STEP-01-PYTHON-ENVIRONMENT.png)
 
 </details>
 
@@ -207,7 +207,7 @@ https://github.com/yomiwumip/okta-scim-lifecycle-lab
 
 If you are cloning the existing project instead of creating a fresh one, use `git clone` and do not initialise a second repository inside it.
 
-![Git version evidence](../evidence/06-lifecycle-testing/PROJECT-01-STEP-02-GIT-VERSION.png)
+![Git version evidence](evidence/06-lifecycle-testing/PROJECT-01-STEP-02-GIT-VERSION.png)
 
 ## Step 3 — Create the Python virtual environment
 
@@ -329,7 +329,7 @@ The comparison helper is used to reduce timing leakage during secret comparison.
 
 Evidence:
 
-![Bearer-token validation implementation](../evidence/03-authentication/PROJECT-01-STEP-04-BEARER-TOKEN-VALIDATION.png)
+![Bearer-token validation implementation](evidence/03-authentication/PROJECT-01-STEP-04-BEARER-TOKEN-VALIDATION.png)
 
 ## Step 7 — Implement the Flask SCIM service
 
@@ -391,9 +391,9 @@ The health endpoint is not bearer-token protected in this implementation. SCIM r
 
 Evidence:
 
-![SCIM service startup](../evidence/02-scim-api/PROJECT-01-STEP-03-SCIM-SERVER-STARTUP.png)
+![SCIM service startup](evidence/02-scim-api/PROJECT-01-STEP-03-SCIM-SERVER-STARTUP.png)
 
-![SCIM API running](../evidence/02-scim-api/PROJECT-01-STEP-03-SCIM-API-RUNNING.png)
+![SCIM API running](evidence/02-scim-api/PROJECT-01-STEP-03-SCIM-API-RUNNING.png)
 
 ### Important implementation detail — PATCH
 
@@ -401,9 +401,9 @@ The user PATCH handler recognises `add`, `replace` and `remove` operation names 
 
 Evidence of the implementation review and subsequent fix:
 
-![PATCH handler review](../evidence/02-scim-api/PROJECT-01-STEP-04-SCIM-PATCH-HANDLER-IMPLEMENTATION-REVIEW.png)
+![PATCH handler review](evidence/02-scim-api/PROJECT-01-STEP-04-SCIM-PATCH-HANDLER-IMPLEMENTATION-REVIEW.png)
 
-![PATCH handler fix](../evidence/02-scim-api/PROJECT-01-STEP-05-SCIM-PATCH-HANDLER-FIX.png)
+![PATCH handler fix](evidence/02-scim-api/PROJECT-01-STEP-05-SCIM-PATCH-HANDLER-FIX.png)
 
 ## Step 8 — Expose local Flask using ngrok
 
@@ -429,11 +429,11 @@ Do not use the example hostname literally. Keep Flask and ngrok running for the 
 
 Evidence:
 
-![ngrok installation](../evidence/05-okta-integration/PROJECT-01-NGROK-INSTALLATION.png)
+![ngrok installation](evidence/05-okta-integration/PROJECT-01-NGROK-INSTALLATION.png)
 
-![ngrok public tunnel](../evidence/02-public-connectivity/P01-S06-Ngrok-Public-Tunnel-Established.png)
+![ngrok public tunnel](evidence/02-public-connectivity/P01-S06-Ngrok-Public-Tunnel-Established.png)
 
-![ngrok dashboard](../evidence/02-public-connectivity/P01-S06-Ngrok-Dashboard-Page.webp)
+![ngrok dashboard](evidence/02-public-connectivity/P01-S06-Ngrok-Dashboard-Page.webp)
 
 **Security warning:** ngrok makes the local service reachable from the internet. The bearer token is an additional control, not a substitute for limiting exposure. Stop the tunnel when the exercise is finished.
 
@@ -447,9 +447,9 @@ Use the current ngrok URL plus `/scim/v2` in Okta. Validate that the tunnel reac
 
 Evidence:
 
-![Public SCIM endpoint validation](../evidence/02-public-connectivity/P01-S07-Public-SCIM-Endpoint-Validation.png)
+![Public SCIM endpoint validation](evidence/02-public-connectivity/P01-S07-Public-SCIM-Endpoint-Validation.png)
 
-![Public connectivity and security validation](../evidence/02-public-connectivity/P01-S07-Public-SCIM-Connectivity-and-Security-Validation.webp)
+![Public connectivity and security validation](evidence/02-public-connectivity/P01-S07-Public-SCIM-Connectivity-and-Security-Validation.webp)
 
 ## Step 10 — Create the Okta SCIM application
 
@@ -467,11 +467,11 @@ This lab tested SCIM provisioning. It did not implement or validate SAML sign-on
 
 Evidence:
 
-![Okta application created](../evidence/05-okta-integration/P01-S08-Okta-SCIM-Application-Created.webp)
+![Okta application created](evidence/05-okta-integration/P01-S08-Okta-SCIM-Application-Created.webp)
 
-![Okta SCIM application created in tenant](../evidence/05-okta-integration/P01-S08-Okta-Private-SCIM-Integration-Created.webp)
+![Okta SCIM application created in tenant](evidence/05-okta-integration/P01-S08-Okta-Private-SCIM-Integration-Created.webp)
 
-![Okta sign-on defaults](../evidence/05-okta-integration/P01-S08-Okta-SCIM-App-SignOn-Defaults.webp)
+![Okta sign-on defaults](evidence/05-okta-integration/P01-S08-Okta-SCIM-App-SignOn-Defaults.webp)
 
 ## Step 11 — Configure the SCIM connector
 
@@ -492,11 +492,11 @@ A successful verification shows that Okta can reach the SCIM service and authent
 
 Evidence:
 
-![SCIM authentication failure during troubleshooting](../evidence/05-okta-integration/P01-S09-Okta-SCIM-Authentication-Failure.webp)
+![SCIM authentication failure during troubleshooting](evidence/05-okta-integration/P01-S09-Okta-SCIM-Authentication-Failure.webp)
 
-![Bearer-token code review](../evidence/05-okta-integration/P01-S10-Bearer-Token-Authentication-Code-Review.webp)
+![Bearer-token code review](evidence/05-okta-integration/P01-S10-Bearer-Token-Authentication-Code-Review.webp)
 
-![Okta SCIM authentication success](../evidence/05-okta-integration/P01-S10-Okta-SCIM-API-Authentication-Success.webp)
+![Okta SCIM authentication success](evidence/05-okta-integration/P01-S10-Okta-SCIM-API-Authentication-Success.webp)
 
 > **Credential hygiene:** the original ngrok authentication screenshot was removed from the public branch because it exposed an authentication credential. Rotate/revoke that ngrok token in your ngrok dashboard; removing the image from the current branch does not remove it from earlier Git history. Only add a redacted replacement after rotation.
 
@@ -512,11 +512,11 @@ Password synchronisation was left disabled. The application configuration also d
 
 Evidence:
 
-![Okta provisioning capabilities](../evidence/05-okta-integration/PROJECT-01-STEP-09-OKTA-PROVISIONING-CAPABILITIES.png)
+![Okta provisioning capabilities](evidence/05-okta-integration/PROJECT-01-STEP-09-OKTA-PROVISIONING-CAPABILITIES.png)
 
-![Okta joiner, mover and leaver enabled](../evidence/05-okta-integration/PROJECT-01-STEP-10-OKTA-JOINER-MOVER-LEAVER-ENABLED.png)
+![Okta joiner, mover and leaver enabled](evidence/05-okta-integration/PROJECT-01-STEP-10-OKTA-JOINER-MOVER-LEAVER-ENABLED.png)
 
-![Okta to app provisioning configuration](../evidence/05-okta-integration/PROJECT-01-STEP-11-OKTA-TO-APP-PROVISIONING-CONFIGURATION.png)
+![Okta to app provisioning configuration](evidence/05-okta-integration/PROJECT-01-STEP-11-OKTA-TO-APP-PROVISIONING-CONFIGURATION.png)
 
 ## Step 13 — Joiner: provision a new user
 
@@ -532,9 +532,9 @@ The expected lifecycle request is a `POST /scim/v2/Users` with a JSON SCIM User 
 
 Evidence:
 
-![Okta user assignment](../evidence/05-okta-integration/PROJECT-01-STEP-12-OKTA-JOINER-USER-ASSIGNMENT.png)
+![Okta user assignment](evidence/05-okta-integration/PROJECT-01-STEP-12-OKTA-JOINER-USER-ASSIGNMENT.png)
 
-![Joiner user created](../evidence/06-lifecycle-testing/PROJECT-01-STEP-10-JOINER-USER-CREATED.png)
+![Joiner user created](evidence/06-lifecycle-testing/PROJECT-01-STEP-10-JOINER-USER-CREATED.png)
 
 ## Step 14 — Mover: update user attributes
 
@@ -550,7 +550,7 @@ The observed update in this lab returned **200 OK**. The application supports bo
 
 Evidence:
 
-![Mover attribute update](../evidence/06-lifecycle-testing/PROJECT-01-STEP-13-SCIM-MOVER-ATTRIBUTE-UPDATE-SUCCESS.png)
+![Mover attribute update](evidence/06-lifecycle-testing/PROJECT-01-STEP-13-SCIM-MOVER-ATTRIBUTE-UPDATE-SUCCESS.png)
 
 ## Step 15 — Leaver: deactivate the downstream user
 
@@ -582,11 +582,11 @@ In the recorded exercise an initial attempt encountered the in-memory-store rese
 
 Evidence:
 
-![Leaver PATCH request](../evidence/06-lifecycle-testing/PROJECT-01-STEP-14-SCIM-LEAVER-PATCH-REQUEST.png)
+![Leaver PATCH request](evidence/06-lifecycle-testing/PROJECT-01-STEP-14-SCIM-LEAVER-PATCH-REQUEST.png)
 
-![SCIM user deactivation verified](../evidence/06-lifecycle-testing/PROJECT-01-STEP-15-SCIM-USER-DEACTIVATION-VERIFIED.png)
+![SCIM user deactivation verified](evidence/06-lifecycle-testing/PROJECT-01-STEP-15-SCIM-USER-DEACTIVATION-VERIFIED.png)
 
-![Okta user deactivation status](../evidence/06-lifecycle-testing/PROJECT-01-STEP-16-OKTA-USER-DEACTIVATION-STATUS.png)
+![Okta user deactivation status](evidence/06-lifecycle-testing/PROJECT-01-STEP-16-OKTA-USER-DEACTIVATION-STATUS.png)
 
 ## Step 16 — Run automated tests
 
@@ -608,7 +608,7 @@ The test suite in `tests/test_scim.py` checks:
 
 The recorded evidence shows six tests passing. Re-run the tests on your own checkout to validate your current code.
 
-![Automated SCIM tests passed](../evidence/06-lifecycle-testing/PROJECT-01-STEP-13-AUTOMATED-SCIM-TESTS-PASSED.png)
+![Automated SCIM tests passed](evidence/06-lifecycle-testing/PROJECT-01-STEP-13-AUTOMATED-SCIM-TESTS-PASSED.png)
 
 ## Step 17 — Generate deployment configuration with Terraform
 
@@ -653,9 +653,9 @@ The output includes project metadata, the configured SCIM endpoint, port, protoc
 
 Evidence:
 
-![Terraform version validation](../evidence/04-terraform/PROJECT-01-TERRAFORM-VERSION-VALIDATION.png)
+![Terraform version validation](evidence/04-terraform/PROJECT-01-TERRAFORM-VERSION-VALIDATION.png)
 
-![Terraform validate and apply](../evidence/04-terraform/PROJECT-01-STEP-08-TERRAFORM-VALIDATE-AND-APPLY.png)
+![Terraform validate and apply](evidence/04-terraform/PROJECT-01-STEP-08-TERRAFORM-VALIDATE-AND-APPLY.png)
 
 ## Step 18 — Review Git, commit and push
 
